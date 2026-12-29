@@ -6,7 +6,7 @@ from typing import Final
 
 DOMAIN: Final = "saj_r6_local"
 NAME: Final = "SAJ R6 Local"
-VERSION: Final = "0.1.0-beta.1"
+VERSION: Final = "1.0.0"
 
 MANUFACTURER: Final = "SAJ"
 MODEL: Final = "R6-10K-S3"

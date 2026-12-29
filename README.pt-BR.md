@@ -1,7 +1,7 @@
 # SAJ R6 Local — Integração para Home Assistant
 
 [![Licença: MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-blue.svg)](LICENSE)
-[![Versão](https://img.shields.io/badge/vers%C3%A3o-0.1.0--beta.1-orange.svg)](CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/vers%C3%A3o-1.0.0-brightgreen.svg)](CHANGELOG.md)
 [![IoT Class: Local Polling](https://img.shields.io/badge/IoT%20Class-Local%20Polling-green.svg)](https://developers.home-assistant.io/docs/creating_integration_manifest/#iot-class)
 
 **SAJ R6 Local** (`saj_r6_local`) é uma integração personalizada **exclusivamente de leitura** e 100% local para o Home Assistant, projetada para monitorar inversores fotovoltaicos **SAJ da linha R6** diretamente pela rede LAN via **Modbus TCP** (porta `502`).

@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0] - 2026-12-29
+
+### Added
+- First stable release of **SAJ R6 Local** (`saj_r6_local`), validated on live SAJ R6-10K-S3 hardware and cross-checked against official SAJ cloud telemetry.
+- Local Home Assistant IPv4 subnet validation alongside RFC 1918 private networks (`homeassistant.components.network`).
+- Complete Home Assistant 2026.3+ local brand assets (`icon`, `logo`, `dark_icon`, `dark_logo` in 1x and 2x PNG).
+- Full compatibility with Home Assistant Marketplace (2026.11+) and HACS.
+
 ## [0.1.0-beta.1] - 2026-12-29
 
 ### Added
