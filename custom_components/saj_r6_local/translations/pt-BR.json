@@ -1,0 +1,75 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configurar SAJ R6 Local",
+        "description": "Conecte-se diretamente ao seu inversor fotovoltaico SAJ R6 pela rede local (LAN) via Modbus TCP exclusivamente de leitura (porta 502, Unit ID 1). Não requer conta na nuvem nem credenciais.",
+        "data": {
+          "name": "Nome do inversor",
+          "host": "Endereço IPv4 local",
+          "scan_interval": "Intervalo de atualização (segundos)"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigurar SAJ R6 Local",
+        "description": "Atualize o endereço IPv4 local ou o intervalo de consulta sem perder as entidades existentes nem o histórico.",
+        "data": {
+          "host": "Endereço IPv4 local",
+          "scan_interval": "Intervalo de atualização (segundos)"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Endereço IP inválido. Apenas endereços IPv4 privados (10.x.x.x, 172.16-31.x.x, 192.168.x.x) são permitidos.",
+      "cannot_connect": "Não foi possível conectar ao inversor na porta TCP 502. Verifique o endereço IP e se o inversor está energizado.",
+      "invalid_response": "O equipamento respondeu com um frame Modbus inesperado. Confirme se trata de um inversor SAJ R6 compatível.",
+      "invalid_data": "O inversor respondeu, mas os registradores principais não puderam ser decodificados.",
+      "already_configured": "Já existe um inversor cadastrado com este endereço IPv4.",
+      "unknown": "Erro inesperado ao validar o inversor."
+    },
+    "abort": {
+      "already_configured": "Este inversor já está cadastrado.",
+      "reconfigure_successful": "Configuração do inversor atualizada com sucesso."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opções do SAJ R6 Local",
+        "description": "Ajuste o intervalo de atualização local.",
+        "data": {
+          "scan_interval": "Intervalo de atualização (segundos)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "ac_power": { "name": "Potência de geração CA" },
+      "dc_power": { "name": "Potência fotovoltaica CC total" },
+      "grid_voltage": { "name": "Tensão da rede" },
+      "grid_current": { "name": "Corrente da rede" },
+      "frequency": { "name": "Frequência da rede" },
+      "pv1_voltage": { "name": "Tensão PV1" },
+      "pv1_current": { "name": "Corrente PV1" },
+      "pv1_power": { "name": "Potência PV1" },
+      "pv2_voltage": { "name": "Tensão PV2" },
+      "pv2_current": { "name": "Corrente PV2" },
+      "pv2_power": { "name": "Potência PV2" },
+      "pv3_voltage": { "name": "Tensão PV3" },
+      "pv3_current": { "name": "Corrente PV3" },
+      "pv3_power": { "name": "Potência PV3" },
+      "energy_today": { "name": "Energia gerada hoje" },
+      "energy_month": { "name": "Energia gerada no mês" },
+      "energy_year": { "name": "Energia gerada no ano" },
+      "energy_lifetime": { "name": "Energia total acumulada" },
+      "conversion_efficiency": { "name": "Eficiência de conversão" },
+      "rated_power_utilization": { "name": "Utilização da potência nominal" },
+      "mppt_imbalance": { "name": "Diferença entre MPPTs" },
+      "last_successful_update": { "name": "Última atualização bem-sucedida" }
+    },
+    "binary_sensor": {
+      "communication_status": { "name": "Disponibilidade da comunicação" }
+    }
+  }
+}

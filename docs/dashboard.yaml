@@ -1,0 +1,165 @@
+# ==============================================================================
+# SAJ R6 Local — Optional Lovelace Dashboards (Native Home Assistant Cards Only)
+# ==============================================================================
+# Copy either dashboard view into Home Assistant:
+# Dashboard → Edit (pencil) → Raw configuration editor (or Add View → YAML)
+#
+# Note: Replace `saj_r6_10k_s3` below if you chose a different device name.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# EXAMPLE 1: Standalone SAJ R6 Local Solar Monitoring Dashboard
+# ------------------------------------------------------------------------------
+title: Solar Generation (SAJ R6 Local)
+path: saj-r6-solar
+icon: mdi:solar-power
+cards:
+  - type: horizontal-stack
+    cards:
+      - type: gauge
+        entity: sensor.saj_r6_10k_s3_ac_generation_power
+        name: AC Generation
+        unit: W
+        min: 0
+        max: 10000
+        severity:
+          green: 3000
+          yellow: 1000
+          red: 0
+      - type: gauge
+        entity: sensor.saj_r6_10k_s3_conversion_efficiency
+        name: Efficiency
+        unit: "%"
+        min: 0
+        max: 100
+        severity:
+          green: 90
+          yellow: 75
+          red: 0
+
+  - type: entities
+    title: Energy Summary
+    entities:
+      - entity: sensor.saj_r6_10k_s3_energy_generated_today
+        name: Today
+      - entity: sensor.saj_r6_10k_s3_energy_generated_this_month
+        name: This Month
+      - entity: sensor.saj_r6_10k_s3_energy_generated_this_year
+        name: This Year
+      - entity: sensor.saj_r6_10k_s3_lifetime_energy_generated
+        name: Lifetime Total
+      - entity: sensor.saj_r6_10k_s3_rated_power_utilization
+        name: Rated Power Utilization
+
+  - type: history-graph
+    title: Generation — Last 24 Hours
+    hours_to_show: 24
+    entities:
+      - entity: sensor.saj_r6_10k_s3_ac_generation_power
+        name: AC Power (W)
+      - entity: sensor.saj_r6_10k_s3_total_pv_dc_power
+        name: DC Power (W)
+
+  - type: statistics-graph
+    title: Daily Generation — Last 7 Days
+    days_to_show: 7
+    period: day
+    chart_type: bar
+    stat_types:
+      - change
+    entities:
+      - entity: sensor.saj_r6_10k_s3_lifetime_energy_generated
+        name: Solar Energy (kWh)
+
+  - type: statistics-graph
+    title: Daily Generation — Last 30 Days
+    days_to_show: 30
+    period: day
+    chart_type: bar
+    stat_types:
+      - change
+    entities:
+      - entity: sensor.saj_r6_10k_s3_lifetime_energy_generated
+        name: Solar Energy (kWh)
+
+  - type: history-graph
+    title: MPPT Power Comparison (PV1 vs PV2 vs PV3)
+    hours_to_show: 24
+    entities:
+      - entity: sensor.saj_r6_10k_s3_pv1_power
+        name: PV1 (W)
+      - entity: sensor.saj_r6_10k_s3_pv2_power
+        name: PV2 (W)
+      - entity: sensor.saj_r6_10k_s3_pv3_power
+        name: PV3 (W)
+
+  - type: entities
+    title: Individual MPPT Telemetry
+    entities:
+      - type: section
+        label: MPPT 1 (PV1)
+      - entity: sensor.saj_r6_10k_s3_pv1_voltage
+      - entity: sensor.saj_r6_10k_s3_pv1_current
+      - entity: sensor.saj_r6_10k_s3_pv1_power
+      - type: section
+        label: MPPT 2 (PV2)
+      - entity: sensor.saj_r6_10k_s3_pv2_voltage
+      - entity: sensor.saj_r6_10k_s3_pv2_current
+      - entity: sensor.saj_r6_10k_s3_pv2_power
+      - type: section
+        label: MPPT 3 (PV3)
+      - entity: sensor.saj_r6_10k_s3_pv3_voltage
+      - entity: sensor.saj_r6_10k_s3_pv3_current
+      - entity: sensor.saj_r6_10k_s3_pv3_power
+      - type: section
+        label: Balance
+      - entity: sensor.saj_r6_10k_s3_mppt_power_imbalance
+
+  - type: entities
+    title: Grid & Inverter Status
+    entities:
+      - entity: sensor.saj_r6_10k_s3_grid_voltage
+      - entity: sensor.saj_r6_10k_s3_grid_current
+      - entity: sensor.saj_r6_10k_s3_grid_frequency
+      - entity: binary_sensor.saj_r6_10k_s3_communication_status
+      - entity: sensor.saj_r6_10k_s3_last_successful_update
+
+
+# ==============================================================================
+# EXAMPLE 2 (OPTIONAL): Combined Solar (SAJ R6 Local) + Grid Meter (Shelly Pro 3EM)
+# ==============================================================================
+# Copy the block below into a separate Lovelace View if you also have a
+# Shelly Pro 3EM configured in Home Assistant.
+#
+# title: Solar & Grid Balance
+# path: solar-grid-balance
+# icon: mdi:transmission-tower
+# cards:
+#   - type: entities
+#     title: Real-Time Power Flow
+#     entities:
+#       - entity: sensor.saj_r6_10k_s3_ac_generation_power
+#         name: Solar Generation (SAJ R6)
+#       - entity: sensor.shelly_pro3em_total_active_power
+#         name: Grid Active Power (Shelly Pro 3EM)
+#       - entity: binary_sensor.saj_r6_10k_s3_communication_status
+#         name: Inverter Communication
+#
+#   - type: history-graph
+#     title: Solar vs Grid Power (Last 24h)
+#     hours_to_show: 24
+#     entities:
+#       - entity: sensor.saj_r6_10k_s3_ac_generation_power
+#         name: Solar Generation (W)
+#       - entity: sensor.shelly_pro3em_total_active_power
+#         name: Grid Power (W)
+#
+#   - type: entities
+#     title: Energy Counters (kWh)
+#     entities:
+#       - entity: sensor.saj_r6_10k_s3_lifetime_energy_generated
+#         name: Solar Lifetime Production
+#       - entity: sensor.shelly_pro3em_total_active_energy
+#         name: Grid Energy Imported
+#       - entity: sensor.shelly_pro3em_total_active_returned_energy
+#         name: Grid Energy Exported

@@ -1,0 +1,75 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configure SAJ R6 Local",
+        "description": "Connect directly to your SAJ R6 solar inverter over local LAN using read-only Modbus TCP (port 502, Unit ID 1). No cloud account or credentials are required.",
+        "data": {
+          "name": "Inverter name",
+          "host": "Local IPv4 address",
+          "scan_interval": "Update interval (seconds)"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure SAJ R6 Local",
+        "description": "Update the local IPv4 address or polling interval without losing existing entities and history.",
+        "data": {
+          "host": "Local IPv4 address",
+          "scan_interval": "Update interval (seconds)"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Invalid IP address. Only private IPv4 addresses (10.x.x.x, 172.16-31.x.x, 192.168.x.x) are allowed.",
+      "cannot_connect": "Could not connect to the inverter on TCP port 502. Verify the IP address and ensure the inverter is powered on.",
+      "invalid_response": "The device responded with an unexpected Modbus frame. Confirm this is a compatible SAJ R6 inverter.",
+      "invalid_data": "The inverter responded, but core telemetry registers could not be decoded.",
+      "already_configured": "An inverter with this IPv4 address is already configured.",
+      "unknown": "Unexpected error while validating the inverter."
+    },
+    "abort": {
+      "already_configured": "This inverter is already configured.",
+      "reconfigure_successful": "Inverter configuration updated successfully."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SAJ R6 Local Options",
+        "description": "Adjust the local polling interval.",
+        "data": {
+          "scan_interval": "Update interval (seconds)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "ac_power": { "name": "AC generation power" },
+      "dc_power": { "name": "Total PV DC power" },
+      "grid_voltage": { "name": "Grid voltage" },
+      "grid_current": { "name": "Grid current" },
+      "frequency": { "name": "Grid frequency" },
+      "pv1_voltage": { "name": "PV1 voltage" },
+      "pv1_current": { "name": "PV1 current" },
+      "pv1_power": { "name": "PV1 power" },
+      "pv2_voltage": { "name": "PV2 voltage" },
+      "pv2_current": { "name": "PV2 current" },
+      "pv2_power": { "name": "PV2 power" },
+      "pv3_voltage": { "name": "PV3 voltage" },
+      "pv3_current": { "name": "PV3 current" },
+      "pv3_power": { "name": "PV3 power" },
+      "energy_today": { "name": "Energy generated today" },
+      "energy_month": { "name": "Energy generated this month" },
+      "energy_year": { "name": "Energy generated this year" },
+      "energy_lifetime": { "name": "Lifetime energy generated" },
+      "conversion_efficiency": { "name": "Conversion efficiency" },
+      "rated_power_utilization": { "name": "Rated power utilization" },
+      "mppt_imbalance": { "name": "MPPT power imbalance" },
+      "last_successful_update": { "name": "Last successful update" }
+    },
+    "binary_sensor": {
+      "communication_status": { "name": "Communication status" }
+    }
+  }
+}

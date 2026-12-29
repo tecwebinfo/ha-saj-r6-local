@@ -1,0 +1,22 @@
+name: Feature / Register Request
+description: Propose a new read-only sensor or register validation
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Note: SAJ R6 Local is strictly **read-only** (Modbus Function Code 03 only). Requests for write/control commands will not be accepted.
+  - type: input
+    id: inverter-model
+    attributes:
+      label: Inverter Model
+      placeholder: "e.g., SAJ R6-10K-S3"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Description & Evidence
+      description: Describe the read-only metric or validated register address, data type, scale factor, and how it was verified.
+    validations:
+      required: true

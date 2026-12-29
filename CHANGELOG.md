@@ -1,0 +1,19 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.0-beta.1] - 2026-12-29
+
+### Added
+- Initial read-only local Modbus TCP integration (`saj_r6_local`) for SAJ R6-10K-S3 inverters.
+- Pure-stdlib asynchronous Modbus TCP reader strictly enforcing Function Code `0x03` (Read Holding Registers) across three fixed register blocks (`0x4000`, `0x4071`, `0x40BF`).
+- Full UI ConfigFlow with private IPv4 validation, duplicate detection, live connection validation, ReconfigureFlow (IP update without losing entities), and OptionsFlow (30/60/120/300s polling intervals).
+- 18 core telemetry sensors (AC/DC power, grid voltage/current/frequency, 3x MPPT voltage/current/power, daily/monthly/yearly/lifetime energy).
+- 4 validated derived & diagnostic sensors (conversion efficiency, rated power utilization, MPPT power imbalance, last successful update timestamp).
+- 1 connectivity binary sensor (`communication_status`) with clean nighttime offline handling (no log storms, never turns outages into zero generation).
+- Redacted diagnostics support (`diagnostics.py`).
+- Translations in English (`en`), Portuguese (`pt`), and Brazilian Portuguese (`pt-BR`).
+- Complete documentation, Lovelace dashboards (standalone and Shelly Pro 3EM combined), automated test suite, and GitHub Actions workflows (Tests, Hassfest, HACS).
