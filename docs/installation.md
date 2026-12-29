@@ -20,11 +20,20 @@
 
 ---
 
-## Option 2: HACS Custom Repository (After GitHub Publication)
+## Option 2: Home Assistant Marketplace / HACS Custom Repository
 
+### Home Assistant 2026.11+ (Built-in Marketplace)
+1. Open **Settings → Marketplace** in Home Assistant.
+2. Click the menu (`⋮`) in the top-right corner and select **Custom repositories**.
+3. Enter `https://github.com/tecwebinfo/ha-saj-r6-local` and select category **Integration**.
+4. Click **Add**, locate **SAJ R6 Local**, and click **Download**.
+5. Restart Home Assistant.
+6. Add the integration under **Settings → Devices & services → Add integration → SAJ R6 Local**.
+
+### Home Assistant 2024.12 – 2026.10 (HACS)
 1. Open **HACS** in Home Assistant.
 2. Click the menu (`⋮`) in the top-right corner and select **Custom repositories**.
-3. Enter the GitHub repository URL and select category **Integration**.
+3. Enter `https://github.com/tecwebinfo/ha-saj-r6-local` and select category **Integration**.
 4. Click **Add**, locate **SAJ R6 Local**, and click **Download**.
 5. Restart Home Assistant.
 6. Add the integration under **Settings → Devices & services → Add integration → SAJ R6 Local**.
