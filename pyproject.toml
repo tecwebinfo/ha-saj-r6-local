@@ -1,5 +1,5 @@
 [project]
-name = "home-assistant-saj-r6-local"
+name = "ha-saj-r6-local"
 version = "0.1.0b1"
 description = "Read-only local Modbus TCP Home Assistant integration for SAJ R6 solar inverters"
 readme = "README.md"

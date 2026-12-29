@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from ipaddress import IPv4Address, IPv4Network
+import logging
 
+from homeassistant.components import network as ha_network
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST, Platform
 from homeassistant.core import HomeAssistant
@@ -13,7 +16,36 @@ from .const import CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL
 from .coordinator import SajR6DataUpdateCoordinator
 from .reader import SajR6ModbusReader, SajR6ValidationError
 
+_LOGGER = logging.getLogger(__name__)
+
 PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.BINARY_SENSOR]
+
+
+async def async_get_local_ipv4_networks(hass: HomeAssistant) -> tuple[IPv4Network, ...]:
+    """Return active local IPv4 subnets configured on Home Assistant adapters."""
+    try:
+        adapters = await ha_network.async_get_adapters(hass)
+    except Exception:  # noqa: BLE001
+        _LOGGER.debug("Could not query Home Assistant network adapters; using RFC 1918 only")
+        return ()
+
+    networks: list[IPv4Network] = []
+    for adapter in adapters:
+        if not adapter.get("enabled", True):
+            continue
+        for ipv4 in adapter.get("ipv4", ()):
+            addr_str = ipv4.get("address")
+            prefix = ipv4.get("network_prefix")
+            if not addr_str or not isinstance(prefix, int) or prefix < 8 or prefix > 32:
+                continue
+            try:
+                ip = IPv4Address(addr_str)
+                if ip.is_loopback or ip.is_link_local or ip.is_multicast or ip.is_unspecified:
+                    continue
+                networks.append(IPv4Network(f"{addr_str}/{prefix}", strict=False))
+            except ValueError:
+                continue
+    return tuple(networks)
 
 
 @dataclass(slots=True)
@@ -37,8 +69,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: SajR6ConfigEntry) -> boo
         )
     )
 
+    local_networks = await async_get_local_ipv4_networks(hass)
     try:
-        reader = SajR6ModbusReader(host)
+        reader = SajR6ModbusReader(host, extra_allowed_networks=local_networks)
     except SajR6ValidationError as err:
         raise ConfigEntryNotReady(f"Invalid host configuration: {err}") from err
 

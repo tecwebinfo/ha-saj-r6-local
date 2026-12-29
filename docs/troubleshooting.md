@@ -9,10 +9,7 @@
 
 ## 2. "Invalid IP address"
 
-For security, **SAJ R6 Local** accepts only bare RFC 1918 private IPv4 addresses:
-- `10.0.0.0/8`
-- `172.16.0.0/12`
-- `192.168.0.0/16`
+For security, **SAJ R6 Local** accepts only bare IPv4 addresses that belong to RFC 1918 private ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) **or** to an active local subnet configured on your Home Assistant server.
 
 Do not include `http://`, `:502`, spaces, or DNS hostnames (like `inverter.local`).
 

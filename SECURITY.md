@@ -10,8 +10,8 @@
    - No arbitrary register reads, user-supplied addresses, Home Assistant write services, or inverter control commands exist.
    - Only three fixed, auditable register blocks (`0x4000` x 75, `0x4071` x 9, `0x40BF` x 8) can ever be requested.
 2. **Strict Network Boundary:**
-   - Only RFC 1918 private IPv4 addresses (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) are accepted.
-   - Public IPs, loopback (`127.0.0.0/8`), link-local (`169.254.0.0/16`), multicast, IPv6, URLs, embedded ports, and DNS hostnames are rejected.
+   - Only RFC 1918 private IPv4 addresses (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) **or** IPv4 addresses belonging to an active local subnet of the Home Assistant host (`homeassistant.components.network`) are accepted.
+   - Public IPs outside the Home Assistant's local subnet, loopback (`127.0.0.0/8`), link-local (`169.254.0.0/16`), multicast, IPv6, URLs, embedded ports, and DNS hostnames are rejected.
    - Fixed TCP port `502` and Unit ID `1`.
    - No active network/port scanning is performed.
 3. **Zero Cloud & Zero Telemetry:**

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+from collections.abc import Sequence
 from ipaddress import AddressValueError, IPv4Address, IPv4Network
 import struct
 from typing import Final
@@ -42,11 +43,15 @@ class SajR6ConnectionError(SajR6Error):
     """Raised when TCP communication with the inverter fails or times out."""
 
 
-def validate_private_ipv4(host: str) -> str:
-    """Validate that host is a strict RFC 1918 private IPv4 address.
+def validate_private_ipv4(
+    host: str,
+    *,
+    extra_allowed_networks: Sequence[IPv4Network] = (),
+) -> str:
+    """Validate that host is a strict RFC 1918 private IPv4 or on a local HA subnet.
 
-    Rejects public IPs, loopback, link-local, multicast, IPv6, URLs,
-    embedded ports, CIDR notation, and DNS hostnames.
+    Rejects public IPs outside local HA subnets, loopback, link-local,
+    multicast, IPv6, URLs, embedded ports, CIDR notation, and DNS hostnames.
     """
     if not isinstance(host, str):
         raise SajR6ValidationError("Host must be a string")
@@ -73,9 +78,14 @@ def validate_private_ipv4(host: str) -> str:
     ):
         raise SajR6ValidationError("Non-routable special IPv4 address is not allowed")
 
-    if not any(ip in network for network in PRIVATE_NETWORKS):
+    # Filter extra_allowed_networks defensively (never allow overly broad prefixes like /0)
+    safe_extra = tuple(
+        net for net in extra_allowed_networks if isinstance(net, IPv4Network) and net.prefixlen >= 8
+    )
+
+    if not any(ip in network for network in (*PRIVATE_NETWORKS, *safe_extra)):
         raise SajR6ValidationError(
-            "Only RFC 1918 private IPv4 addresses (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) are allowed"
+            "Only RFC 1918 private IPv4 addresses or addresses on a local Home Assistant subnet are allowed"
         )
 
     return str(ip)
@@ -96,9 +106,12 @@ class SajR6ModbusReader:
         *,
         timeout: float = MODBUS_TIMEOUT_SECONDS,
         block_delay: float = MODBUS_BLOCK_DELAY_SECONDS,
+        extra_allowed_networks: Sequence[IPv4Network] = (),
     ) -> None:
-        """Initialize the reader with a validated private IPv4 host."""
-        self._host = validate_private_ipv4(host)
+        """Initialize the reader with a validated private or local-subnet IPv4 host."""
+        self._host = validate_private_ipv4(
+            host, extra_allowed_networks=extra_allowed_networks
+        )
         self._timeout = timeout
         self._block_delay = block_delay
         self._lock = asyncio.Lock()

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import inspect
+from ipaddress import IPv4Network
 import unittest
 
 from custom_components.saj_r6_local.reader import (
@@ -54,6 +55,22 @@ class TestSecurityControls(unittest.TestCase):
             with self.subTest(host=host):
                 with self.assertRaises(SajR6ValidationError):
                     validate_private_ipv4(host)
+
+    def test_non_rfc1918_local_ha_subnet_allowed_only_when_matching(self) -> None:
+        local_ha_subnets = (IPv4Network("192.169.0.0/24"),)
+        # Same subnet as Home Assistant -> allowed
+        self.assertEqual(
+            validate_private_ipv4("192.169.0.60", extra_allowed_networks=local_ha_subnets),
+            "192.169.0.60",
+        )
+        # Different non-RFC1918 subnet -> still rejected
+        with self.assertRaises(SajR6ValidationError):
+            validate_private_ipv4("192.169.1.60", extra_allowed_networks=local_ha_subnets)
+        with self.assertRaises(SajR6ValidationError):
+            validate_private_ipv4("8.8.8.8", extra_allowed_networks=local_ha_subnets)
+        # Overly broad /0 prefix in extra_allowed_networks is ignored defensively
+        with self.assertRaises(SajR6ValidationError):
+            validate_private_ipv4("8.8.8.8", extra_allowed_networks=(IPv4Network("0.0.0.0/0"),))
 
     def test_only_three_approved_fc03_frames_exist(self) -> None:
         expected_frames = (

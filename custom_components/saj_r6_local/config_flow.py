@@ -17,6 +17,7 @@ from homeassistant.config_entries import (
 from homeassistant.const import CONF_HOST, CONF_NAME
 from homeassistant.core import callback
 
+from . import async_get_local_ipv4_networks
 from .const import (
     ALLOWED_SCAN_INTERVALS,
     CONF_DEVICE_ID,
@@ -86,17 +87,24 @@ class SajR6ConfigFlow(ConfigFlow, domain=DOMAIN):
                 return True
         return False
 
-    async def _async_validate_host_and_connect(self, raw_host: str) -> tuple[str | None, str | None]:
-        """Validate private IPv4 and test read-only Modbus TCP connectivity.
+    async def _async_validate_host_and_connect(
+        self, raw_host: str
+    ) -> tuple[str | None, str | None]:
+        """Validate private/local-subnet IPv4 and test read-only Modbus TCP connectivity.
 
         Returns (validated_host, error_key).
         """
+        local_networks = await async_get_local_ipv4_networks(self.hass)
         try:
-            validated_host = validate_private_ipv4(raw_host)
+            validated_host = validate_private_ipv4(
+                raw_host, extra_allowed_networks=local_networks
+            )
         except SajR6ValidationError:
             return None, "invalid_host"
 
-        reader = SajR6ModbusReader(validated_host)
+        reader = SajR6ModbusReader(
+            validated_host, extra_allowed_networks=local_networks
+        )
         try:
             await reader.async_validate_connection()
         except SajR6ConnectionError:
@@ -123,8 +131,11 @@ class SajR6ConfigFlow(ConfigFlow, domain=DOMAIN):
             if scan_interval not in ALLOWED_SCAN_INTERVALS:
                 scan_interval = DEFAULT_SCAN_INTERVAL
 
+            local_networks = await async_get_local_ipv4_networks(self.hass)
             try:
-                normalized_host = validate_private_ipv4(user_input[CONF_HOST])
+                normalized_host = validate_private_ipv4(
+                    user_input[CONF_HOST], extra_allowed_networks=local_networks
+                )
             except SajR6ValidationError:
                 errors["base"] = "invalid_host"
             else:
@@ -187,8 +198,11 @@ class SajR6ConfigFlow(ConfigFlow, domain=DOMAIN):
             if scan_interval not in ALLOWED_SCAN_INTERVALS:
                 scan_interval = DEFAULT_SCAN_INTERVAL
 
+            local_networks = await async_get_local_ipv4_networks(self.hass)
             try:
-                normalized_host = validate_private_ipv4(user_input[CONF_HOST])
+                normalized_host = validate_private_ipv4(
+                    user_input[CONF_HOST], extra_allowed_networks=local_networks
+                )
             except SajR6ValidationError:
                 errors["base"] = "invalid_host"
             else:

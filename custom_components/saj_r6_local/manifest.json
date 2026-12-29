@@ -3,10 +3,10 @@
   "name": "SAJ R6 Local",
   "codeowners": ["@tecwebinfo"],
   "config_flow": true,
-  "documentation": "https://github.com/tecwebinfo/home-assistant-saj-r6-local",
+  "documentation": "https://github.com/tecwebinfo/ha-saj-r6-local",
   "integration_type": "device",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/tecwebinfo/home-assistant-saj-r6-local/issues",
+  "issue_tracker": "https://github.com/tecwebinfo/ha-saj-r6-local/issues",
   "requirements": [],
   "version": "0.1.0-beta.1"
 }

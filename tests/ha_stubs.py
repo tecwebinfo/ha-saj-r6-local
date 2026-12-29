@@ -182,6 +182,7 @@ def install_ha_stubs_if_needed() -> None:
             cls.domain = domain
 
         def __init__(self) -> None:
+            self.hass: Any = None
             self._unique_id: str | None = None
             self._entries: list[ConfigEntry[Any]] = []
             self._reconfigure_entry: ConfigEntry[Any] | None = None
@@ -427,3 +428,13 @@ def install_ha_stubs_if_needed() -> None:
 
     diag_mod.async_redact_data = async_redact_data  # type: ignore[attr-defined]
     sys.modules["homeassistant.components.diagnostics"] = diag_mod
+
+    # network
+    net_mod = types.ModuleType("homeassistant.components.network")
+
+    async def async_get_adapters(hass: Any) -> list[dict[str, Any]]:
+        return []
+
+    net_mod.async_get_adapters = async_get_adapters  # type: ignore[attr-defined]
+    comps.network = net_mod  # type: ignore[attr-defined]
+    sys.modules["homeassistant.components.network"] = net_mod

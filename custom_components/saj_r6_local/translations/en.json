@@ -20,7 +20,7 @@
       }
     },
     "error": {
-      "invalid_host": "Invalid IP address. Only private IPv4 addresses (10.x.x.x, 172.16-31.x.x, 192.168.x.x) are allowed.",
+      "invalid_host": "Invalid IP address. Only private IPv4 addresses (RFC 1918) or IPv4 addresses on your Home Assistant's local subnet are allowed.",
       "cannot_connect": "Could not connect to the inverter on TCP port 502. Verify the IP address and ensure the inverter is powered on.",
       "invalid_response": "The device responded with an unexpected Modbus frame. Confirm this is a compatible SAJ R6 inverter.",
       "invalid_data": "The inverter responded, but core telemetry registers could not be decoded.",

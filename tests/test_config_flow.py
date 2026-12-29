@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from ipaddress import IPv4Network
 import unittest
 from unittest.mock import AsyncMock, patch
 
@@ -154,6 +155,30 @@ class TestSajR6ConfigFlow(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(entry.data[CONF_HOST], "192.168.50.99")
         self.assertEqual(entry.data[CONF_SCAN_INTERVAL], 120)
         self.assertEqual(entry.data[CONF_DEVICE_ID], "permanent_uuid_xyz")
+
+    async def test_user_flow_accepts_non_rfc1918_on_local_ha_subnet(self) -> None:
+        flow = SajR6ConfigFlow()
+
+        with (
+            patch(
+                "custom_components.saj_r6_local.config_flow.async_get_local_ipv4_networks",
+                new=AsyncMock(return_value=(IPv4Network("192.169.0.0/24"),)),
+            ),
+            patch(
+                "custom_components.saj_r6_local.config_flow.SajR6ModbusReader.async_validate_connection",
+                new=AsyncMock(return_value=self._sample_data()),
+            ),
+        ):
+            result = await flow.async_step_user(
+                {
+                    CONF_NAME: "Solar Custom LAN",
+                    CONF_HOST: "192.169.0.60",
+                    CONF_SCAN_INTERVAL: 60,
+                }
+            )
+
+        self.assertEqual(result["type"], "create_entry")
+        self.assertEqual(result["data"][CONF_HOST], "192.169.0.60")
 
     async def test_options_flow_updates_scan_interval(self) -> None:
         entry = ConfigEntry(
