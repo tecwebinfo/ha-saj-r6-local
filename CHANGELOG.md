@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-30
+
+### Fixed
+- Removed duplicate brand asset copies (`logo.png`, `logo@2x.png`, `dark_icon.png`, `dark_icon@2x.png`, `dark_logo.png`, `dark_logo@2x.png`) per Hassfest `BRAND_IMAGES` validation, keeping `brand/icon.png` (256x256) and `brand/icon@2x.png` (512x512) for automatic Home Assistant fallback.
+
 ## [1.0.0] - 2026-12-29
 
 ### Added
