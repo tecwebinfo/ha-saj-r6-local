@@ -69,8 +69,8 @@ class TestSajR6Sensors(unittest.IsolatedAsyncioTestCase):
             hass, entry, lambda ents: binary_sensors.extend(ents)
         )
 
-        # 18 mandatory + 3 derived + 1 last_successful_update = 22 sensors
-        self.assertEqual(len(sensors), 22)
+        # 18 mandatory + 1 temperature + 3 derived + 1 last_successful_update = 23 sensors
+        self.assertEqual(len(sensors), 23)
         self.assertEqual(len(binary_sensors), 1)
 
         # Every entity shares the exact same coordinator instance
@@ -93,6 +93,15 @@ class TestSajR6Sensors(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(by_key["grid_voltage"].native_value, 220.5)
         self.assertEqual(by_key["grid_current"].native_value, 18.5)
         self.assertEqual(by_key["frequency"].native_value, 60.0)
+        self.assertEqual(by_key["inverter_temperature"].native_value, 52.5)
+        self.assertEqual(
+            by_key["inverter_temperature"].entity_description.device_class,
+            SensorDeviceClass.TEMPERATURE,
+        )
+        self.assertEqual(
+            by_key["inverter_temperature"].entity_description.state_class,
+            SensorStateClass.MEASUREMENT,
+        )
         self.assertEqual(by_key["pv1_power"].native_value, 1400)
         self.assertEqual(by_key["pv2_power"].native_value, 1430)
         self.assertEqual(by_key["pv3_power"].native_value, 1370)

@@ -118,6 +118,7 @@ cards:
   - type: entities
     title: Grid & Inverter Status
     entities:
+      - entity: sensor.saj_r6_10k_s3_inverter_temperature
       - entity: sensor.saj_r6_10k_s3_grid_voltage
       - entity: sensor.saj_r6_10k_s3_grid_current
       - entity: sensor.saj_r6_10k_s3_grid_frequency

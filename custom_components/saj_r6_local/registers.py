@@ -13,14 +13,17 @@ import struct
 from typing import Final
 
 from .const import (
+    INT16_SENTINEL,
     MAX_AC_POWER_W,
     MAX_CURRENT_A,
     MAX_ENERGY_KWH,
     MAX_FREQUENCY_HZ,
     MAX_PV_POWER_W,
+    MAX_TEMPERATURE_C,
     MAX_VOLTAGE_V,
     MIN_DERIVED_CALC_POWER_W,
     MIN_FREQUENCY_HZ,
+    MIN_TEMPERATURE_C,
     MODBUS_EXCEPTION_OFFSET,
     MODBUS_FUNCTION_READ_HOLDING,
     MODBUS_MAX_RESPONSE_BYTES,
@@ -84,6 +87,7 @@ MODBUS_BLOCKS: Final[tuple[ModbusBlock, ...]] = (
 )
 
 # Offsets within BLOCK_STATUS (base 0x4000)
+OFFSET_INVERTER_TEMPERATURE: Final = 0x10  # 0x4010 (Int16 / 10, °C)
 OFFSET_GRID_VOLTAGE: Final = 0x31  # 0x4031
 OFFSET_GRID_CURRENT: Final = 0x32  # 0x4032
 OFFSET_GRID_FREQUENCY: Final = 0x33  # 0x4033
@@ -94,11 +98,12 @@ OFFSET_AC_POWER: Final = 0x49  # 0x4049
 class InverterData:
     """Decoded telemetry snapshot from a SAJ R6 inverter."""
 
-    # Grid & AC output
+    # Grid, AC output & thermal
     grid_voltage: float | None
     grid_current: float | None
     frequency: float | None
     ac_power: int | None
+    inverter_temperature: float | None
 
     # PV MPPT 1
     pv1_voltage: float | None
@@ -247,6 +252,28 @@ def decode_uint16(
     return round(value, 2)
 
 
+def decode_int16(
+    raw: int,
+    *,
+    divisor: float = 1.0,
+    min_value: float | None = None,
+    max_value: float | None = None,
+) -> float | None:
+    """Decode a signed 16-bit two's-complement register with sentinel and range checks."""
+    if raw < 0 or raw > UINT16_SENTINEL:
+        return None
+    if raw in (UINT16_SENTINEL, INT16_SENTINEL):
+        return None
+
+    signed = raw - 0x10000 if raw >= 0x8000 else raw
+    value = signed / divisor
+    if min_value is not None and value < min_value:
+        return None
+    if max_value is not None and value > max_value:
+        return None
+    return round(value, 2)
+
+
 def decode_uint32(
     high: int,
     low: int,
@@ -326,6 +353,13 @@ def decode_blocks(
     )
     ac_power: int | None = int(ac_power_val) if ac_power_val is not None else None
 
+    inverter_temperature = decode_int16(
+        status[OFFSET_INVERTER_TEMPERATURE],
+        divisor=10.0,
+        min_value=MIN_TEMPERATURE_C,
+        max_value=MAX_TEMPERATURE_C,
+    )
+
     # PV MPPT inputs (3 channels, 3 registers each)
     pv_voltages: list[float | None] = []
     pv_currents: list[float | None] = []
@@ -399,6 +433,7 @@ def decode_blocks(
         grid_current=float(grid_current) if grid_current is not None else None,
         frequency=float(frequency) if frequency is not None else None,
         ac_power=ac_power,
+        inverter_temperature=inverter_temperature,
         pv1_voltage=float(pv_voltages[0]) if pv_voltages[0] is not None else None,
         pv1_current=float(pv_currents[0]) if pv_currents[0] is not None else None,
         pv1_power=pv_powers[0],

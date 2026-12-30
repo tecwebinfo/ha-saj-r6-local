@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-30
+
+### Added
+- **Inverter temperature sensor (`inverter_temperature`, `°C`):** reads register `0x4010` (`Int16 ÷ 10`, already inside Block 1 with zero extra Modbus traffic), validated on real SAJ R6-10K-S3 hardware against official SAJ app telemetry.
+- Added signed 16-bit (`decode_int16`) register decoder with sentinel (`0x7FFF`/`0xFFFF`) and thermal sanity bounds (`-40.0 °C` to `125.0 °C`).
+- Updated register documentation (`docs/registers.md`), Lovelace dashboard (`docs/dashboard.yaml`), translations (`en`, `pt`, `pt-BR`), and automated tests.
+
 ## [1.0.1] - 2026-12-30
 
 ### Fixed

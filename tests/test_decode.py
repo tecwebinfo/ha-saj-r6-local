@@ -10,6 +10,7 @@ from custom_components.saj_r6_local.registers import (
     BLOCK_STATUS,
     SajR6DataError,
     decode_blocks,
+    decode_int16,
     decode_uint16,
     decode_uint32,
 )
@@ -30,6 +31,14 @@ class TestRegisterDecoding(unittest.TestCase):
         self.assertIsNone(decode_uint16(0xFFFF, divisor=10.0))
         self.assertIsNone(decode_uint16(20000, divisor=1.0, max_value=15000))
 
+    def test_decode_int16_signed_temperature_and_sentinels(self) -> None:
+        self.assertEqual(decode_int16(525, divisor=10.0, min_value=-40.0, max_value=125.0), 52.5)
+        # -5.5 °C in two's complement: 65536 - 55 = 65481 (0xFFC9)
+        self.assertEqual(decode_int16(0xFFC9, divisor=10.0, min_value=-40.0, max_value=125.0), -5.5)
+        self.assertIsNone(decode_int16(0xFFFF, divisor=10.0, min_value=-40.0, max_value=125.0))
+        self.assertIsNone(decode_int16(0x7FFF, divisor=10.0, min_value=-40.0, max_value=125.0))
+        self.assertIsNone(decode_int16(2000, divisor=10.0, min_value=-40.0, max_value=125.0))
+
     def test_decode_uint32_high_word_first_and_sentinel(self) -> None:
         # High=1, Low=0 -> 65536 / 100 = 655.36 kWh
         self.assertEqual(decode_uint32(0x0001, 0x0000), 655.36)
@@ -45,11 +54,12 @@ class TestRegisterDecoding(unittest.TestCase):
             SYNTHETIC_ENERGY_REGS,
         )
 
-        # Grid & AC
+        # Grid, AC & Thermal
         self.assertEqual(data.grid_voltage, 220.5)
         self.assertEqual(data.grid_current, 18.5)
         self.assertEqual(data.frequency, 60.0)
         self.assertEqual(data.ac_power, 4050)
+        self.assertEqual(data.inverter_temperature, 52.5)
 
         # PV MPPTs
         self.assertEqual(data.pv1_voltage, 200.0)

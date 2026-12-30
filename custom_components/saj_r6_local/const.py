@@ -6,7 +6,7 @@ from typing import Final
 
 DOMAIN: Final = "saj_r6_local"
 NAME: Final = "SAJ R6 Local"
-VERSION: Final = "1.0.1"
+VERSION: Final = "1.1.0"
 
 MANUFACTURER: Final = "SAJ"
 MODEL: Final = "R6-10K-S3"
@@ -42,6 +42,7 @@ ALLOWED_PRIVATE_NETWORKS: Final[tuple[str, ...]] = (
 
 # Sentinel values for unavailable Modbus registers
 UINT16_SENTINEL: Final = 0xFFFF
+INT16_SENTINEL: Final = 0x7FFF
 UINT32_SENTINEL: Final = 0xFFFFFFFF
 
 # Sanity bounds to prevent corrupt readings from polluting long-term statistics
@@ -51,6 +52,8 @@ MAX_VOLTAGE_V: Final = 1200.0
 MAX_CURRENT_A: Final = 100.0
 MIN_FREQUENCY_HZ: Final = 40.0
 MAX_FREQUENCY_HZ: Final = 70.0
+MIN_TEMPERATURE_C: Final = -40.0
+MAX_TEMPERATURE_C: Final = 125.0
 MAX_ENERGY_KWH: Final = 10_000_000.0
 MIN_DERIVED_CALC_POWER_W: Final = 50
 

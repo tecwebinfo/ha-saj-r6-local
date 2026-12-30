@@ -50,6 +50,7 @@
       "grid_voltage": { "name": "Grid voltage" },
       "grid_current": { "name": "Grid current" },
       "frequency": { "name": "Grid frequency" },
+      "inverter_temperature": { "name": "Inverter temperature" },
       "pv1_voltage": { "name": "PV1 voltage" },
       "pv1_current": { "name": "PV1 current" },
       "pv1_power": { "name": "PV1 power" },

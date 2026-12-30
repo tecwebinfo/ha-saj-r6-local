@@ -88,6 +88,7 @@ class SajR6DataUpdateCoordinator(DataUpdateCoordinator[InverterData]):
                     grid_current=data.grid_current,
                     frequency=data.frequency,
                     ac_power=data.ac_power,
+                    inverter_temperature=data.inverter_temperature,
                     pv1_voltage=data.pv1_voltage,
                     pv1_current=data.pv1_current,
                     pv1_power=data.pv1_power,

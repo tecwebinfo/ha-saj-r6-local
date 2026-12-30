@@ -16,6 +16,7 @@ from custom_components.saj_r6_local.registers import (
 
 # Synthetic daylight generation registers (completely fictional)
 SYNTHETIC_STATUS_REGS: list[int] = [0] * BLOCK_STATUS.count
+SYNTHETIC_STATUS_REGS[0x10] = 525  # 52.5 °C inverter temperature
 SYNTHETIC_STATUS_REGS[0x31] = 2205  # 220.5 V
 SYNTHETIC_STATUS_REGS[0x32] = 1850  # 18.50 A
 SYNTHETIC_STATUS_REGS[0x33] = 6000  # 60.00 Hz

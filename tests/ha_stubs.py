@@ -85,6 +85,9 @@ def install_ha_stubs_if_needed() -> None:
     class UnitOfFrequency(StrEnum):
         HERTZ = "Hz"
 
+    class UnitOfTemperature(StrEnum):
+        CELSIUS = "°C"
+
     const.Platform = Platform  # type: ignore[attr-defined]
     const.EntityCategory = EntityCategory  # type: ignore[attr-defined]
     const.UnitOfPower = UnitOfPower  # type: ignore[attr-defined]
@@ -92,6 +95,7 @@ def install_ha_stubs_if_needed() -> None:
     const.UnitOfElectricPotential = UnitOfElectricPotential  # type: ignore[attr-defined]
     const.UnitOfElectricCurrent = UnitOfElectricCurrent  # type: ignore[attr-defined]
     const.UnitOfFrequency = UnitOfFrequency  # type: ignore[attr-defined]
+    const.UnitOfTemperature = UnitOfTemperature  # type: ignore[attr-defined]
     sys.modules["homeassistant.const"] = const
 
     # homeassistant.exceptions

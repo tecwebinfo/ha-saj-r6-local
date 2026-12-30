@@ -1,7 +1,7 @@
 # SAJ R6 Local — Integração para Home Assistant
 
 [![Licença: MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-blue.svg)](LICENSE)
-[![Versão](https://img.shields.io/badge/vers%C3%A3o-1.0.1-brightgreen.svg)](CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/vers%C3%A3o-1.1.0-brightgreen.svg)](CHANGELOG.md)
 [![IoT Class: Local Polling](https://img.shields.io/badge/IoT%20Class-Local%20Polling-green.svg)](https://developers.home-assistant.io/docs/creating_integration_manifest/#iot-class)
 
 **SAJ R6 Local** (`saj_r6_local`) é uma integração personalizada **exclusivamente de leitura** e 100% local para o Home Assistant, projetada para monitorar inversores fotovoltaicos **SAJ da linha R6** diretamente pela rede LAN via **Modbus TCP** (porta `502`).
@@ -28,7 +28,7 @@
 
 ## Entidades Disponibilizadas
 
-- **Rede e Saída CA (5):** Potência de geração CA (`W`), Potência fotovoltaica CC total (`W`), Tensão da rede (`V`), Corrente da rede (`A`), Frequência da rede (`Hz`).
+- **Rede, Saída CA e Térmico (6):** Potência de geração CA (`W`), Potência fotovoltaica CC total (`W`), Tensão da rede (`V`), Corrente da rede (`A`), Frequência da rede (`Hz`), Temperatura do inversor (`°C`).
 - **Entradas Fotovoltaicas (9):** Tensão (`V`), Corrente (`A`) e Potência (`W`) para PV1, PV2 e PV3.
 - **Acumuladores de Energia (4):** Energia hoje, mês, ano e total acumulada (`kWh`, `TOTAL_INCREASING`).
 - **Métricas Derivadas e Diagnóstico (4):** Eficiência de conversão (`%`), Utilização da potência nominal (`%`), Diferença entre MPPTs (`%`), Última atualização bem-sucedida (`timestamp`).

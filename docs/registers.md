@@ -29,10 +29,11 @@ The integration exclusively transmits these three audited frames:
 
 ## Validated Registers (Exposed as Sensors)
 
-### Grid & AC Output (Block 1, Base `0x4000`)
+### Grid, AC Output & Thermal (Block 1, Base `0x4000`)
 
 | Address | Offset | Name | Type | Scale | Unit | HA Sensor Key |
 | --- | --- | --- | --- | --- | --- | --- |
+| `0x4010` | `0x10` | Inverter Temperature | Int16 | `÷ 10` | °C | `inverter_temperature` |
 | `0x4031` | `0x31` | Grid Voltage | UInt16 | `÷ 10` | V | `grid_voltage` |
 | `0x4032` | `0x32` | Grid Current | UInt16 | `÷ 100` | A | `grid_current` |
 | `0x4033` | `0x33` | Grid Frequency | UInt16 | `÷ 100` | Hz | `frequency` |
@@ -76,7 +77,8 @@ The following registers are present inside Block 1 (`0x4000`–`0x404A`) and are
 | `0x4000`–`0x4003` | Inverter RTC (Date/Time) | Byte packing confirmation across timezones |
 | `0x4004` | Operational State | Full state-code enumeration |
 | `0x4005`–`0x400E` | Fault / Alarm Bitfields | Official fault bit mapping |
-| `0x400F`, `0x401A`, `0x401B` | Internal / Heatsink Temperatures | Exact sensor location, signedness, and scale |
+| `0x400F`, `0x401A`, `0x401B` | Static Internal Constants | Confirmed invariant across load levels (not temperature sensors) |
+| `0x4011` | Environment Temperature | Returns `0` on R6-10K-S3 (no separate ambient sensor populated) |
 | `0x4035` | Grid Active Power (W) | Sign convention (import vs. export / Int16 vs. UInt16) |
 | `0x4036` | Apparent Power (VA) | Scale and validation under reactive load |
 | `0x4037` | Power Factor | Divisor (`1000`?) and signedness |

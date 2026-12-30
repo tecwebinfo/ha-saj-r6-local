@@ -1,7 +1,7 @@
 # SAJ R6 Local — Home Assistant Integration
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.0.1-brightgreen.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.1.0-brightgreen.svg)](CHANGELOG.md)
 [![IoT Class: Local Polling](https://img.shields.io/badge/IoT%20Class-Local%20Polling-green.svg)](https://developers.home-assistant.io/docs/creating_integration_manifest/#iot-class)
 
 **SAJ R6 Local** (`saj_r6_local`) is a **strictly read-only**, 100% local Home Assistant custom integration for monitoring **SAJ R6** photovoltaic inverters over your LAN via **Modbus TCP** (port `502`).
@@ -28,7 +28,7 @@
 
 ## Entities Provided
 
-- **Grid & AC Output (5):** AC generation power (`W`), Total PV DC power (`W`), Grid voltage (`V`), Grid current (`A`), Grid frequency (`Hz`).
+- **Grid, AC Output & Thermal (6):** AC generation power (`W`), Total PV DC power (`W`), Grid voltage (`V`), Grid current (`A`), Grid frequency (`Hz`), Inverter temperature (`°C`).
 - **Photovoltaic Strings (9):** PV1/PV2/PV3 Voltage (`V`), Current (`A`), Power (`W`).
 - **Energy Accumulators (4):** Energy today, this month, this year, and lifetime (`kWh`, `TOTAL_INCREASING`).
 - **Validated Derived & Diagnostics (4):** Conversion efficiency (`%`), Rated power utilization (`%`), MPPT power imbalance (`%`), Last successful update (`timestamp`).

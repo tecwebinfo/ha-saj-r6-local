@@ -50,6 +50,7 @@
       "grid_voltage": { "name": "Tensão da rede" },
       "grid_current": { "name": "Corrente da rede" },
       "frequency": { "name": "Frequência da rede" },
+      "inverter_temperature": { "name": "Temperatura do inversor" },
       "pv1_voltage": { "name": "Tensão PV1" },
       "pv1_current": { "name": "Corrente PV1" },
       "pv1_power": { "name": "Potência PV1" },
