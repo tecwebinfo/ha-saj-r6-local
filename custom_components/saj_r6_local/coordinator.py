@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from datetime import datetime, timedelta
 import logging
 from typing import TYPE_CHECKING
@@ -10,7 +11,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
 
-from .const import DOMAIN
+from .const import DOMAIN, TRANSIENT_RETRY_DELAY_SECONDS
 from .reader import SajR6ConnectionError, SajR6ModbusReader
 from .registers import InverterData, SajR6DataError, SajR6ProtocolError
 
@@ -31,6 +32,8 @@ class SajR6DataUpdateCoordinator(DataUpdateCoordinator[InverterData]):
         config_entry: SajR6ConfigEntry,
         reader: SajR6ModbusReader,
         scan_interval: int,
+        *,
+        retry_delay: float = TRANSIENT_RETRY_DELAY_SECONDS,
     ) -> None:
         """Initialize the coordinator."""
         super().__init__(
@@ -41,9 +44,31 @@ class SajR6DataUpdateCoordinator(DataUpdateCoordinator[InverterData]):
             update_interval=timedelta(seconds=scan_interval),
         )
         self.reader = reader
+        self._retry_delay = retry_delay
         self.last_successful_update: datetime | None = None
         self._unavailable_logged = False
         self._last_valid_lifetime_kwh: float | None = None
+
+    async def _async_read_with_transient_retry(self) -> InverterData:
+        """Read inverter data, performing one quick retry on daytime transient drops.
+
+        SAJ Wi-Fi modules periodically pause Modbus TCP briefly while uploading to the
+        cloud. Retrying once only when the inverter was already online avoids false
+        60-second unavailable blips while keeping nighttime offline polling quiet.
+        """
+        try:
+            return await self.reader.async_read()
+        except (SajR6ConnectionError, SajR6ProtocolError) as err:
+            if not self.last_update_success:
+                raise
+            _LOGGER.debug(
+                "Transient SAJ R6 read error while online (%s); retrying once in %.1fs",
+                err,
+                self._retry_delay,
+            )
+            if self._retry_delay > 0:
+                await asyncio.sleep(self._retry_delay)
+            return await self.reader.async_read()
 
     async def _async_update_data(self) -> InverterData:
         """Fetch latest telemetry from the inverter.
@@ -52,7 +77,7 @@ class SajR6DataUpdateCoordinator(DataUpdateCoordinator[InverterData]):
         Suppresses repeated error log storms when the inverter sleeps at night.
         """
         try:
-            data = await self.reader.async_read()
+            data = await self._async_read_with_transient_retry()
         except SajR6ConnectionError as err:
             if not self._unavailable_logged:
                 _LOGGER.info(

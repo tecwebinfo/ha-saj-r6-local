@@ -1,7 +1,7 @@
 # SAJ R6 Local — Integração para Home Assistant
 
 [![Licença: MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-blue.svg)](LICENSE)
-[![Versão](https://img.shields.io/badge/vers%C3%A3o-1.1.0-brightgreen.svg)](CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/vers%C3%A3o-1.1.1-brightgreen.svg)](CHANGELOG.md)
 [![IoT Class: Local Polling](https://img.shields.io/badge/IoT%20Class-Local%20Polling-green.svg)](https://developers.home-assistant.io/docs/creating_integration_manifest/#iot-class)
 
 **SAJ R6 Local** (`saj_r6_local`) é uma integração personalizada **exclusivamente de leitura** e 100% local para o Home Assistant, projetada para monitorar inversores fotovoltaicos **SAJ da linha R6** diretamente pela rede LAN via **Modbus TCP** (porta `502`).
@@ -36,9 +36,13 @@
 
 ## Instalação
 
-> **Aviso:** Esta integração está estruturada para repositório personalizado no HACS, mas **ainda não consta no catálogo oficial padrão do HACS**.
+O **SAJ R6 Local** está disponível oficialmente no catálogo padrão do **Home Assistant Marketplace / HACS**:
 
-Consulte o guia completo em [docs/installation.md](docs/installation.md) para instalação manual, via HACS (repositório customizado), atualização e desinstalação.
+1. Abra **Configurações → Marketplace** (ou **HACS** em versões anteriores ao HA 2026.11).
+2. Pesquise por **SAJ R6 Local** e clique em **Instalar**.
+3. Reinicie o Home Assistant se solicitado e acesse **Configurações → Dispositivos e serviços → Adicionar integração → SAJ R6 Local**.
+
+Consulte o guia completo em [docs/installation.md](docs/installation.md) para instalação manual, atualização e desinstalação.
 
 ## Documentação
 

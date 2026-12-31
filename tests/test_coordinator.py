@@ -59,7 +59,7 @@ class TestSajR6Coordinator(unittest.IsolatedAsyncioTestCase):
             ]
         )
 
-        coordinator = SajR6DataUpdateCoordinator(hass, entry, reader, 60)
+        coordinator = SajR6DataUpdateCoordinator(hass, entry, reader, 60, retry_delay=0.0)
 
         # 1. First poll succeeds
         await coordinator.async_refresh()
@@ -67,19 +67,59 @@ class TestSajR6Coordinator(unittest.IsolatedAsyncioTestCase):
         self.assertIsNotNone(coordinator.last_successful_update)
         self.assertEqual(coordinator.data.ac_power, 4050)
 
-        # 2. Nighttime offline -> last_update_success becomes False (never zeroed)
+        # 2. Nighttime offline -> retries once while previously online, then marks unavailable
+        reader.async_read = AsyncMock(
+            side_effect=[
+                SajR6ConnectionError("Inverter sleeping at night (attempt 1)"),
+                SajR6ConnectionError("Inverter sleeping at night (attempt 2)"),
+                SajR6ConnectionError("Still sleeping (no retry when already offline)"),
+                self._sample_data(),
+            ]
+        )
         await coordinator.async_refresh()
         self.assertFalse(coordinator.last_update_success)
         self.assertTrue(coordinator._unavailable_logged)
+        self.assertEqual(reader.async_read.await_count, 2)
 
-        # 3. Repeated offline poll stays quiet and unavailable
+        # 3. Repeated offline poll stays quiet and does NOT retry when already offline
         await coordinator.async_refresh()
         self.assertFalse(coordinator.last_update_success)
+        self.assertEqual(reader.async_read.await_count, 3)
 
         # 4. Morning recovery -> automatically recovers
         await coordinator.async_refresh()
         self.assertTrue(coordinator.last_update_success)
         self.assertFalse(coordinator._unavailable_logged)
+        self.assertEqual(coordinator.data.ac_power, 4050)
+
+    async def test_transient_daytime_drop_retries_once_without_unavailable_blip(self) -> None:
+        hass = HomeAssistant()
+        entry = ConfigEntry(
+            entry_id="e_retry",
+            data={
+                CONF_NAME: "Solar",
+                CONF_HOST: "192.168.50.15",
+                CONF_SCAN_INTERVAL: 60,
+                CONF_DEVICE_ID: "dev_retry",
+            },
+        )
+        reader = MagicMock(spec=SajR6ModbusReader)
+        reader.async_read = AsyncMock(
+            side_effect=[
+                self._sample_data(),
+                SajR6ConnectionError("Brief Wi-Fi cloud sync drop"),
+                self._sample_data(),
+            ]
+        )
+        coordinator = SajR6DataUpdateCoordinator(hass, entry, reader, 60, retry_delay=0.0)
+
+        await coordinator.async_refresh()
+        self.assertTrue(coordinator.last_update_success)
+
+        # Transient error while online recovers transparently on the single retry
+        await coordinator.async_refresh()
+        self.assertTrue(coordinator.last_update_success)
+        self.assertEqual(reader.async_read.await_count, 3)
         self.assertEqual(coordinator.data.ac_power, 4050)
 
     async def test_setup_entry_and_unload_entry_lifecycle(self) -> None:

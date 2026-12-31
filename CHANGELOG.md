@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-31
+
+### Added
+- **Smart daytime transient retry:** performs a single short retry (`2.0s`) when the inverter was already online and a read drops briefly (e.g., while the SAJ Wi-Fi module uploads to the cloud), preventing brief 60-second `unavailable` blips without adding extra retries while offline at night.
+
+### Changed
+- Updated `README.md`, `README.pt-BR.md`, and `docs/installation.md` to lead with direct search and installation from the official **Home Assistant Marketplace / HACS** default catalog.
+
 ## [1.1.0] - 2026-12-30
 
 ### Added

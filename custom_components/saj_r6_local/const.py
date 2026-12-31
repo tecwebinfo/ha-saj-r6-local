@@ -6,7 +6,7 @@ from typing import Final
 
 DOMAIN: Final = "saj_r6_local"
 NAME: Final = "SAJ R6 Local"
-VERSION: Final = "1.1.0"
+VERSION: Final = "1.1.1"
 
 MANUFACTURER: Final = "SAJ"
 MODEL: Final = "R6-10K-S3"
@@ -24,6 +24,7 @@ MODBUS_MAX_RESPONSE_BYTES: Final = 256
 
 MODBUS_TIMEOUT_SECONDS: Final = 12.0
 MODBUS_BLOCK_DELAY_SECONDS: Final = 0.3
+TRANSIENT_RETRY_DELAY_SECONDS: Final = 2.0
 
 # Config & options keys
 CONF_DEVICE_ID: Final = "device_id"
